@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.18" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.2.3" />
+  </ItemGroup>
+  <!--
+    The embedding model is an application asset: it must travel with the app so paths resolve the
+    same in dev and in production (relative to the app folder, never the working directory).
+    We copy the whole models/ tree (which lives at the repo root) into the output folder.
+    PreserveNewest => copied only when the source is newer than the output copy, so the large
+    .onnx weights (~32MB, int8) are copied once and skipped on subsequent builds.
+
+    The copy is OPTIONAL, controlled by the IncludeEmbeddingModel property (default: true, so a normal
+    build or F5 keeps working). For a lean package without the model (e.g., when indexing is disabled):
+        dotnet publish -p:IncludeEmbeddingModel=false
+    The model can then be added later by copying the files next to the app (or anywhere, with an
+    absolute Embedding:ModelPath/VocabPath) and setting Indexing:Enabled=true. If indexing is enabled
+    but the model files are missing, the app fails fast at startup.
+  -->
+  <PropertyGroup>
+    <IncludeEmbeddingModel Condition="'$(IncludeEmbeddingModel)' == ''">true</IncludeEmbeddingModel>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(IncludeEmbeddingModel)' != 'false'">
+    <None Include="..\..\..\models\**\*">
+      <Link>models\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\WO.RAG.KnowledgeRetrieval.Application\WO.RAG.KnowledgeRetrieval.Application.csproj" />
+    <ProjectReference Include="..\WO.RAG.KnowledgeRetrieval.Core\WO.RAG.KnowledgeRetrieval.Core.csproj" />
+    <ProjectReference Include="..\WO.RAG.KnowledgeRetrieval.Infrastructure.Embeddings.Onnx.Bert\WO.RAG.KnowledgeRetrieval.Infrastructure.Embeddings.Onnx.Bert.csproj" />
+    <ProjectReference Include="..\WO.RAG.KnowledgeRetrieval.Infrastructure.Embeddings.Disabled\WO.RAG.KnowledgeRetrieval.Infrastructure.Embeddings.Disabled.csproj" />
+    <ProjectReference Include="..\WO.RAG.KnowledgeRetrieval.Infrastructure.DocumentExtraction\WO.RAG.KnowledgeRetrieval.Infrastructure.DocumentExtraction.csproj" />
+    <ProjectReference Include="..\WO.RAG.KnowledgeRetrieval.Infrastructure.Persistence\WO.RAG.KnowledgeRetrieval.Infrastructure.Persistence.csproj" />
+    <ProjectReference Include="..\WO.RAG.KnowledgeRetrieval.Infrastructure.Storage.FileSystem\WO.RAG.KnowledgeRetrieval.Infrastructure.Storage.FileSystem.csproj" />
+  </ItemGroup>
+</Project>

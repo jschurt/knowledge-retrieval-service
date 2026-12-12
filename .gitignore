@@ -1,0 +1,25 @@
+# --- .NET build artifacts ---
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+.vs/
+
+# --- Local runtime data ---
+# File storage produced at runtime (uploaded documents). Not source.
+storage/
+# SQLite database files created at runtime.
+*.db
+*.db-shm
+*.db-wal
+
+# --- ML models (large binaries; obtained out-of-band, see models/README.md) ---
+# The embedding model weights are large and must NOT live in git.
+# Download them locally / ship them with the deploy package instead.
+models/**/*.onnx
+models/**/*.onnx_data
+
+# Not part of this project (internal document)
+/order-fulfillment-quickstart.md

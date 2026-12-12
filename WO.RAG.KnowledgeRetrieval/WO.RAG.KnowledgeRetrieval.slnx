@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/01. Presentation/">
+    <Project Path="src/WO.RAG.KnowledgeRetrieval.Api/WO.RAG.KnowledgeRetrieval.Api.csproj" />
+  </Folder>
+  <Folder Name="/02. Application/">
+    <Project Path="src/WO.RAG.KnowledgeRetrieval.Application/WO.RAG.KnowledgeRetrieval.Application.csproj" />
+  </Folder>
+  <Folder Name="/03. Infrastructure/">
+    <Project Path="src/WO.RAG.KnowledgeRetrieval.Infrastructure.Embeddings.Onnx.Bert/WO.RAG.KnowledgeRetrieval.Infrastructure.Embeddings.Onnx.Bert.csproj" />
+    <Project Path="src/WO.RAG.KnowledgeRetrieval.Infrastructure.Embeddings.Disabled/WO.RAG.KnowledgeRetrieval.Infrastructure.Embeddings.Disabled.csproj" />
+    <Project Path="src/WO.RAG.KnowledgeRetrieval.Infrastructure.DocumentExtraction/WO.RAG.KnowledgeRetrieval.Infrastructure.DocumentExtraction.csproj" />
+    <Project Path="src/WO.RAG.KnowledgeRetrieval.Infrastructure.Persistence/WO.RAG.KnowledgeRetrieval.Infrastructure.Persistence.csproj" />
+    <Project Path="src/WO.RAG.KnowledgeRetrieval.Infrastructure.Storage.FileSystem/WO.RAG.KnowledgeRetrieval.Infrastructure.Storage.FileSystem.csproj" Id="fecea12a-8ca6-47c0-b458-49f7ef991e99" />
+  </Folder>
+  <Folder Name="/04. Core/">
+    <Project Path="src/WO.RAG.KnowledgeRetrieval.Core/WO.RAG.KnowledgeRetrieval.Core.csproj" />
+  </Folder>
+</Solution>
