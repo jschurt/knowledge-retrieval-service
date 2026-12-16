@@ -44,6 +44,7 @@ public static class ApplicationServiceCollectionExtensions
 
         //    ...and IValidator<SearchRequest> for the search endpoint, same open-generic adapter.
         services.AddScoped<IValidator<SearchRequest>, SearchRequestValidator>();
+        
         //    ...and IValidator<DocumentUpdateRequest> for the PATCH endpoint.
         services.AddScoped<IValidator<DocumentUpdateRequest>, DocumentUpdateRequestValidator>();
 

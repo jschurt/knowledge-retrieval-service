@@ -216,7 +216,7 @@ desligada.
 | `FileStorage:BasePath` | `storage` | Pasta dos arquivos guardados |
 | `ConnectionStrings:Default` | `Data Source=knowledge-retrieval.db` | Banco SQLite |
 | `ApiKey:Key` | chave de desenvolvimento | API key esperada no `X-Api-Key` |
-| `Cors:AllowedOrigins` | `localhost:3000`, `localhost:5173` | Origens de navegador autorizadas a chamar a API |
+| `Cors:AllowedOrigins` | `["*"]` (qualquer origem) | Origens de navegador autorizadas a chamar a API. `"*"` libera qualquer origem; liste origens específicas para restringir |
 
 A configuração é lida uma vez, na inicialização: reinicie o serviço depois de alterá-la.
 

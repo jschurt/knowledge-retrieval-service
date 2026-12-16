@@ -214,7 +214,7 @@ Errors use [RFC 7807](https://datatracker.ietf.org/doc/html/rfc7807) Problem Det
 | `FileStorage:BasePath` | `storage` | Folder for the stored files |
 | `ConnectionStrings:Default` | `Data Source=knowledge-retrieval.db` | SQLite database |
 | `ApiKey:Key` | development key | API key expected in `X-Api-Key` |
-| `Cors:AllowedOrigins` | `localhost:3000`, `localhost:5173` | Browser origins allowed to call the API |
+| `Cors:AllowedOrigins` | `["*"]` (any origin) | Browser origins allowed to call the API. `"*"` allows any origin; list specific origins to restrict |
 
 Configuration is read once at startup: restart the service after changing it.
 

@@ -1528,3 +1528,23 @@ The final pass was done without the user's approval. Two of its changes were rev
   `<system.webServer><security><requestFiltering><requestLimits maxAllowedContentLength="54525952" /></requestFiltering>
   </security></system.webServer>` (52 MB). It does NOT read appsettings: if the limit changes, change it here too. If the
   server administrator locked the requestFiltering section, the site fails to load the web.config and only the admin can unlock it.
+
+## NEXT TASK (agreed, not started): capabilities endpoint returns the upload/validation rules
+
+Requested by the frontend so limits are not duplicated (hardcoded) in the client. `GET /api/capabilities` will return:
+`indexingEnabled`, `maxFileSizeBytes`, `blockedExtensions`, `indexableExtensions`, `maxVisibilityLabels`,
+`maxVisibilityLabelLength`, `maxDescriptionLength`. Additive change (existing clients keep working).
+Sources: indexingEnabled -> IIndexingSettings; maxFileSizeBytes -> IOptions<UploadOptions> (already registered/validated, no new
+options class); indexableExtensions -> IEnumerable<ITextExtractor>.SupportedExtensions (computed, includes .htm); blockedExtensions
+and maxDescriptionLength -> made PUBLIC in DocumentUploadRequestValidator (no new class; the rule is published from where it is
+enforced; DocumentUpdateRequestValidator reuses the description limit); label limits -> LabelNormalizer constants.
+The blocklist stays in code, NOT appsettings (a security rule must not be weakened without a deploy).
+Still to confirm with the user before building: indexableExtensions empty when indexing is disabled (recommended); who writes the code.
+After building, verify at runtime that .exe/.EXE uploads are still rejected and that the endpoint returns the expected values.
+
+
+## CORS opened to any origin (user decision)
+
+- `Cors:AllowedOrigins` default is now `[ "*" ]`; `Program.cs` uses `AllowAnyOrigin()` when the list contains `*`, otherwise `WithOrigins(...)` as before (still available to restrict).
+- Reason: the user does not want CORS interfering with any client. This REVERSES the earlier note that the upload was protected by CORS + network boundary: now only the API key and the network boundary protect the API.
+- Verified: preflight from `http://evil.example` and `http://10.201.1.37` returns `Access-Control-Allow-Origin: *`.

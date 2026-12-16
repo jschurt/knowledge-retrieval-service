@@ -28,6 +28,7 @@ var builder = WebApplication.CreateBuilder(args);
 long maxUploadBytes = builder.Configuration
     .GetSection(UploadOptions.SectionName)
     .Get<UploadOptions>()?.MaxFileSizeBytes ?? 0;
+
 if (maxUploadBytes > 0)
 {
     long maxRequestBytes = maxUploadBytes + 2L * 1024 * 1024;
@@ -101,7 +102,16 @@ string[] allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins"
 builder.Services.AddCors(options =>
 {
     options.AddPolicy(CorsPolicy, policy =>
-        policy.WithOrigins(allowedOrigins).AllowAnyHeader().AllowAnyMethod());
+        {
+        // "*" in Cors:AllowedOrigins means ANY origin (the default in appsettings.json: CORS must not get in the way).
+        // To restrict it later, list the exact origins instead, e.g. ["http://10.201.1.37"]; no code change needed.
+        if (allowedOrigins.Contains("*"))
+            policy.AllowAnyOrigin();
+        else
+            policy.WithOrigins(allowedOrigins);
+
+        policy.AllowAnyHeader().AllowAnyMethod();
+    });
 });
 
 // Swagger/OpenAPI: Swashbuckle generates the OpenAPI document AND serves the Swagger UI.
